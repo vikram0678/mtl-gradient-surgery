@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mtl-training
+    volumes:
+      - ./results:/app/results
+      - ./models:/app/models
+      - ./data:/app/data
+    env_file:
+      - .env.example
+    command: >
+      sh -c "python generate_model_summary.py &&
+            python train_baseline.py &&
+            python train_pcgrad.py"
+    restart: "no"
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mtl-gradient-surgery
+    ports:
+      - "${STREAMLIT_PORT:-8501}:8501"
+    volumes:
+      - ./results:/app/results
+      - ./models:/app/models
+      - ./data:/app/data
+    env_file:
+      - .env.example
+    depends_on:
+      - train
+    restart: unless-stopped
