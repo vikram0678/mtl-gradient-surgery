@@ -1,0 +1,22 @@
+{
+  "baseline": {
+    "task_a": {
+      "accuracy": 0.0,
+      "f1_score": 0.0
+    },
+    "task_b": {
+      "accuracy": 0.0,
+      "f1_score": 0.0
+    }
+  },
+  "pcgrad": {
+    "task_a": {
+      "accuracy": 0.0,
+      "f1_score": 0.0
+    },
+    "task_b": {
+      "accuracy": 0.0,
+      "f1_score": 0.0
+    }
+  }
+}
